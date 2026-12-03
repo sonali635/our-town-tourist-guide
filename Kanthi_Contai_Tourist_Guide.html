@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kanthi (Contai) Tourist Guide</title>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,800&family=Hind+Siliguri:wght@400;500&display=swap">
+  <style>
+    :root {
+      --bg: #f1f6f4;
+      --surface: #ffffff;
+      --ink: #0f2b2c;
+      --muted: #476261;
+      --line: #c9dcd8;
+      --sea: #0b6e78;
+      --deep: #08414a;
+      --sand: #e8c98a;
+      --crab: #c8452d;
+      --on-sea: #ffffff;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0a1718;
+        --surface: #112527;
+        --ink: #e6f1ef;
+        --muted: #9bb5b2;
+        --line: #234043;
+        --sea: #5cc2c9;
+        --deep: #06292d;
+        --sand: #e8c98a;
+        --crab: #ff8a70;
+        --on-sea: #062a2e;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a1718;
+      --surface: #112527;
+      --ink: #e6f1ef;
+      --muted: #9bb5b2;
+      --line: #234043;
+      --sea: #5cc2c9;
+      --deep: #06292d;
+      --sand: #e8c98a;
+      --crab: #ff8a70;
+      --on-sea: #062a2e;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 64px);
+      scroll-behavior: smooth
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.65 "Hind Siliguri", system-ui, sans-serif
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      z-index: 20
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-style: italic;
+      font-weight: 800;
+      font-synthesis: weight style
+    }
+
+    header {
+      position: relative;
+      overflow: hidden;
+      background: var(--deep);
+      color: #fff;
+      padding: 56px 0 112px
+    }
+
+    header .wrap {
+      position: relative
+    }
+
+    .hero {
+      display: grid;
+      gap: 36px;
+      align-items: center
+    }
+
+    @media (min-width:720px) {
+      .hero {
+        grid-template-columns: 1.15fr .85fr
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 12vw, 4.4rem);
+      line-height: 1;
+      margin: 0 0 18px;
+      letter-spacing: -.025em;
+      color: #fff
+    }
+
+    header p {
+      margin: 0;
+      color: #cfe7e4;
+      max-width: 44ch;
+      font-size: 1.1rem
+    }
+
+    .hero-pic {
+      margin: 0;
+      width: 100%;
+      max-width: 340px;
+      justify-self: center;
+      aspect-ratio: 4/5;
+      border-radius: 999px 999px 20px 20px;
+      overflow: hidden;
+      border: 4px solid var(--sand);
+      background: #bfe6ea
+    }
+
+    .hero-pic svg {
+      display: block;
+      width: 100%;
+      height: 100%
+    }
+
+    .wv {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 48px;
+      color: var(--bg);
+      display: block
+    }
+
+    nav {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 11;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .navi {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 12px;
+      padding-bottom: 12px
+    }
+
+    nav a {
+      flex: none;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: .95rem;
+      font-weight: 500
+    }
+
+    nav a:hover {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: var(--on-sea)
+    }
+
+    nav a:focus-visible {
+      outline: 2px solid var(--sea);
+      outline-offset: 2px
+    }
+
+    section {
+      padding: 48px 0 4px
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
+      line-height: 1.15;
+      margin: 0 0 20px;
+      color: var(--sea);
+      letter-spacing: -.01em
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 56px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--sand);
+      margin-top: 12px
+    }
+
+    section>p {
+      margin: 0 0 10px
+    }
+
+    .item {
+      padding: 16px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .item:first-of-type {
+      border-top: 0
+    }
+
+    .item h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      line-height: 1.3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 12px
+    }
+
+    .item .d {
+      margin-left: auto;
+      font: 500 .85rem/1.5 "Hind Siliguri", system-ui, sans-serif;
+      font-style: normal;
+      color: var(--sea);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 0 12px
+    }
+
+    .item p {
+      margin: 4px 0 0;
+      color: var(--muted)
+    }
+
+    .note {
+      background: var(--surface);
+      border-left: 4px solid var(--sand);
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      margin: 14px 0
+    }
+
+    .warn {
+      border-left-color: var(--crab)
+    }
+
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px
+    }
+
+    .gal figure {
+      margin: 0;
+      aspect-ratio: 4/3;
+      border-radius: 14px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      position: relative
+    }
+
+    @media (min-width:640px) {
+      .gal figure:first-child {
+        grid-column: span 2;
+        aspect-ratio: auto;
+        min-height: 100%
+      }
+    }
+
+    .gal figcaption {
+      position: relative;
+      width: 100%;
+      padding: 10px 14px;
+      color: #fff;
+      background: rgba(0, 0, 0, .5);
+      font-size: .95rem;
+      font-weight: 500
+    }
+
+    .gal svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .g1 {
+      background: linear-gradient(#7fc4d6, #0e6b73)
+    }
+
+    .g2 {
+      background: linear-gradient(#a8dadc, #e8c98a)
+    }
+
+    .g3 {
+      background: linear-gradient(#f4a261, #1d4e5f)
+    }
+
+    .g4 {
+      background: linear-gradient(#ff8a5b, #4a2c5a)
+    }
+
+    .g5 {
+      background: linear-gradient(#cfe8b5, #2d6a4f)
+    }
+
+    .g6 {
+      background: linear-gradient(#f2d49b, #9c4f2d)
+    }
+
+    .g7 {
+      background: linear-gradient(#cfe3f5, #c9b387)
+    }
+
+    .frm {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px
+    }
+
+    .frm label {
+      display: grid;
+      gap: 4px;
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--muted)
+    }
+
+    .frm input,
+    #f-out {
+      font: inherit;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      width: 100%
+    }
+
+    .frm input:focus-visible,
+    #f-out:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--sea);
+      outline-offset: 2px
+    }
+
+    button {
+      font: inherit;
+      font-weight: 500;
+      background: var(--sea);
+      color: var(--on-sea);
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      cursor: pointer;
+      margin-top: 4px
+    }
+
+    .frm button {
+      grid-column: 1/-1
+    }
+
+    #f-out {
+      margin-top: 16px;
+      display: block
+    }
+
+    #f-out[hidden],
+    #f-copy[hidden] {
+      display: none
+    }
+
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--line);
+      padding: 28px 0 48px;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    /* home + detail views */
+    main>section {
+      display: none
+    }
+
+    main>section.on {
+      display: block
+    }
+
+    body:not(.is-home) header {
+      display: none
+    }
+
+    body.is-home nav a[href="#home"] {
+      display: none
+    }
+
+    nav a.cur {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: var(--on-sea)
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px
+    }
+
+    .menu a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--sand);
+      border-radius: 14px;
+      padding: 18px 20px
+    }
+
+    .menu a:hover {
+      border-color: var(--sea);
+      border-left-color: var(--sea)
+    }
+
+    .menu a:focus-visible {
+      outline: 2px solid var(--sea);
+      outline-offset: 2px
+    }
+
+    .menu h3 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--sea)
+    }
+
+    .menu p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.5
+    }
+
+    .back {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--sea);
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 4px 16px
+    }
+
+    .back:hover {
+      background: var(--sea);
+      border-color: var(--sea);
+      color: var(--on-sea)
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap hero">
+      <div class="hero-txt">
+        <h1>Kanthi (Contai)</h1>
+        <p>Purba Medinipur, West Bengal. A good base for the coast, with beaches within 30–60 minutes.</p>
+      </div>
+      <figure class="hero-pic"><svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" role="img"
+          aria-label="Illustration of a Bengal beach at sunset with casuarina trees, a fishing boat and red crabs">
+          <defs>
+            <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6b27a" />
+              <stop offset="1" stop-color="#cfeaea" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="400" fill="url(#sk)" />
+          <circle cx="214" cy="150" r="60" fill="#ffe9a8" opacity=".45" />
+          <circle cx="214" cy="150" r="38" fill="#fff3c4" />
+          <rect y="215" width="320" height="95" fill="#0e6b73" />
+          <path d="M0 235q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#fff" stroke-width="2.5" fill="none"
+            opacity=".65" />
+          <path d="M0 258q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#fff" stroke-width="2.5" fill="none"
+            opacity=".4" />
+          <path d="M170 240h90l-12 18h-66z" fill="#8a4b2a" />
+          <rect x="214" y="190" width="3" height="50" fill="#3b2a1e" />
+          <path d="M217 194l32 38h-32z" fill="#f7efe0" />
+          <rect y="300" width="320" height="100" fill="#e8c98a" />
+          <path d="M0 312q40-10 80 0t80 0 80 0 80 0V322H0z" fill="#f2dba5" />
+          <rect x="52" y="120" width="7" height="200" fill="#5b4630" />
+          <path d="M55 96l-7 36 7-9 7 9zM55 126l-18 46 18-14 18 14zM55 168l-24 52h48zM55 214l-30 60h60z"
+            fill="#2d6a4f" />
+          <rect x="104" y="170" width="5" height="150" fill="#5b4630" />
+          <path d="M106 148l-5 26 5-7 5 7zM106 170l-13 34 13-10 13 10zM106 200l-17 38h34z" fill="#2d6a4f" />
+          <ellipse cx="170" cy="352" rx="15" ry="10" fill="#c8452d" />
+          <circle cx="163" cy="340" r="2.5" fill="#222" />
+          <circle cx="177" cy="340" r="2.5" fill="#222" />
+          <path d="M156 348l-14-9M184 348l14-9M156 356l-14 6M184 356l14 6M155 344l-8-12M185 344l8-12" stroke="#c8452d"
+            stroke-width="3" stroke-linecap="round" />
+          <ellipse cx="256" cy="372" rx="10" ry="7" fill="#c8452d" />
+          <path d="M246 370l-9-6M266 370l9-6M247 376l-8 4M265 376l8 4" stroke="#c8452d" stroke-width="2.5"
+            stroke-linecap="round" />
+        </svg></figure>
+    </div>
+    <svg class="wv" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0 24q75-24 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0V48H0z" />
+    </svg>
+  </header>
+  <nav aria-label="Sections">
+    <div class="wrap navi">
+      <a href="#home">Home</a><a href="#beaches">Places</a><a href="#sights">Temples</a><a href="#food">Food</a><a
+        href="#gallery">Gallery</a><a href="#when">Best time</a><a href="#enquiry">Trip enquiry</a><a
+        href="#travel">Getting around</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section id="home">
+      <h2>What do you want to see?</h2>
+      <div class="menu">
+        <a href="#beaches">
+          <h3>Places</h3>
+          <p>Digha, Mandarmani, Shankarpur, Tajpur and Udaipur beaches.</p>
+        </a>
+        <a href="#sights">
+          <h3>Temples</h3>
+          <p>Jagannath, Chandaneswar, Kapalkundala and Tamluk.</p>
+        </a>
+        <a href="#food">
+          <h3>Food</h3>
+          <p>Seafood, hilsa, prawn malaikari and local sweets.</p>
+        </a>
+        <a href="#gallery">
+          <h3>Gallery</h3>
+          <p>Pictures of the beaches and temples.</p>
+        </a>
+        <a href="#when">
+          <h3>Best time</h3>
+          <p>When to visit, and what to watch for in monsoon.</p>
+        </a>
+        <a href="#enquiry">
+          <h3>Trip enquiry</h3>
+          <p>Write a ready message for your host or driver.</p>
+        </a>
+        <a href="#travel">
+          <h3>Getting around</h3>
+          <p>Auto, toto, bus and train from Kolkata.</p>
+        </a>
+      </div>
+    </section>
+    <section id="beaches"><a class="back" href="#home">Back to home</a>
+      <h2>Places: beaches nearby</h2>
+      <div class="item">
+        <h3>Digha<span class="d">~35 km</span></h3>
+        <p>The classic. Old Digha, New Digha, the Marine Aquarium, Science Centre and Amarabati Park.</p>
+      </div>
+      <div class="item">
+        <h3>Mandarmani<span class="d">~50 km</span></h3>
+        <p>Very long beach where you can drive on the sand. Quieter, with many resorts.</p>
+      </div>
+      <div class="item">
+        <h3>Shankarpur</h3>
+        <p>A fishing harbour. Go in the early morning to see the catch come in.</p>
+      </div>
+      <div class="item">
+        <h3>Tajpur and Junput</h3>
+        <p>Calm and uncrowded. Good for sunsets and red crabs on the sand.</p>
+      </div>
+      <div class="item">
+        <h3>Udaipur beach</h3>
+        <p>Near the Odisha border, with casuarina trees and a peaceful feel.</p>
+      </div>
+    </section>
+    <section id="sights"><a class="back" href="#home">Back to home</a>
+      <h2>Culture and sights</h2>
+      <div class="item">
+        <h3>Digha Jagannath Temple<span class="d">~35 km, Old Digha</span></h3>
+        <p>A large temple modelled on the Jagannath Temple of Puri, with the same Odisha-style tower. Dedicated to Lord
+          Jagannath, Balabhadra and Subhadra, and a popular stop for families visiting Digha. Rath Yatra is the busiest
+          time. Dress modestly and check darshan timings before you go.</p>
+      </div>
+      <div class="item">
+        <h3>Chandaneswar Shiva Temple</h3>
+        <p>Near the Odisha border. A popular pilgrimage spot, busy during Shravan and Gajan.</p>
+      </div>
+      <div class="item">
+        <h3>Kapalkundala Temple</h3>
+        <p>In the Dariapur/Ramnagar area. Linked to Bankim Chandra’s novel <em>Kapalkundala</em>.</p>
+      </div>
+      <div class="item">
+        <h3>Tamluk<span class="d">day trip</span></h3>
+        <p>The ancient port Tamralipta, with the Bargabhima Temple and a museum.</p>
+      </div>
+    </section>
+    <section id="food"><a class="back" href="#home">Back to home</a>
+      <h2>Food</h2>
+      <p>Fresh seafood is the highlight.</p>
+      <div class="item">
+        <h3>Fried fish</h3>
+        <p>Fresh from the coast, served hot.</p>
+      </div>
+      <div class="item">
+        <h3>Crab</h3>
+        <p>A beach-town favourite.</p>
+      </div>
+      <div class="item">
+        <h3>Prawn malaikari</h3>
+        <p>Prawns cooked in a creamy coconut gravy.</p>
+      </div>
+      <div class="item">
+        <h3>Hilsa<span class="d">in season</span></h3>
+        <p>Bengal’s favourite fish. Ask what is fresh.</p>
+      </div>
+      <div class="item">
+        <h3>Local sweets</h3>
+        <p>Buy them from Kanthi’s shops.</p>
+      </div>
+    </section>
+    <section id="gallery"><a class="back" href="#home">Back to home</a>
+      <h2>Gallery</h2>
+      <div class="gal">
+        <figure class="g1"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="150" fill="#9fd3e0" />
+            <circle cx="150" cy="35" r="16" fill="#ffe9a8" />
+            <rect y="70" width="200" height="45" fill="#0e6b73" />
+            <path d="M0 85q12-8 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" stroke="#fff" stroke-width="2" fill="none"
+              opacity=".7" />
+            <path d="M0 100q12-8 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" stroke="#fff" stroke-width="2" fill="none"
+              opacity=".5" />
+            <rect y="115" width="200" height="35" fill="#e8c98a" />
+          </svg>
+          <figcaption>Digha</figcaption>
+        </figure>
+        <figure class="g2"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="150" fill="#bfe6ea" />
+            <rect y="60" width="200" height="25" fill="#2a8f98" />
+            <rect y="85" width="200" height="65" fill="#ecd29a" />
+            <rect x="60" y="108" width="52" height="14" rx="4" fill="#c8452d" />
+            <rect x="72" y="100" width="28" height="12" rx="3" fill="#a63823" />
+            <circle cx="72" cy="124" r="6" fill="#222" />
+            <circle cx="100" cy="124" r="6" fill="#222" />
+            <path d="M0 140h200" stroke="#d3b57a" stroke-width="2" />
+          </svg>
+          <figcaption>Mandarmani</figcaption>
+        </figure>
+        <figure class="g3"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="150" fill="#f4b183" />
+            <circle cx="40" cy="40" r="14" fill="#fff3c4" />
+            <rect y="85" width="200" height="65" fill="#1d4e5f" />
+            <path d="M45 100h110l-14 20H59z" fill="#8a4b2a" />
+            <rect x="98" y="50" width="3" height="50" fill="#3b2a1e" />
+            <path d="M101 54l38 38h-38z" fill="#f7efe0" />
+            <path d="M0 125q12-6 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" stroke="#fff" stroke-width="2" fill="none"
+              opacity=".5" />
+          </svg>
+          <figcaption>Shankarpur harbour</figcaption>
+        </figure>
+        <figure class="g4"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="150" fill="#ff8a5b" />
+            <rect y="0" width="200" height="60" fill="#6a3a6e" opacity=".5" />
+            <circle cx="100" cy="82" r="30" fill="#ffd36e" />
+            <rect y="82" width="200" height="30" fill="#4a2c5a" />
+            <rect y="112" width="200" height="38" fill="#d9a66b" />
+            <ellipse cx="60" cy="130" rx="9" ry="6" fill="#c8452d" />
+            <path d="M51 128l-8-6M69 128l8-6M52 134l-8 4M68 134l8 4" stroke="#c8452d" stroke-width="2" />
+            <ellipse cx="140" cy="136" rx="7" ry="5" fill="#c8452d" />
+            <path d="M133 134l-6-5M147 134l6-5" stroke="#c8452d" stroke-width="2" />
+          </svg>
+          <figcaption>Tajpur sunset</figcaption>
+        </figure>
+        <figure class="g5"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="150" fill="#d9efc7" />
+            <rect y="110" width="200" height="40" fill="#e3cf9a" />
+            <g fill="#2d6a4f">
+              <rect x="38" y="50" width="4" height="64" fill="#5b4630" />
+              <path d="M40 40l-4 22 4-6 4 6zM40 60l-10 28 10-10 10 10zM40 85l-14 30h28z" />
+              <rect x="98" y="40" width="4" height="74" fill="#5b4630" />
+              <path d="M100 28l-5 26 5-7 5 7zM100 52l-12 32 12-12 12 12zM100 80l-16 34h32z" />
+              <rect x="158" y="55" width="4" height="59" fill="#5b4630" />
+              <path d="M160 45l-4 20 4-6 4 6zM160 66l-10 24 10-8 10 8zM160 88l-13 26h26z" />
+            </g>
+          </svg>
+          <figcaption>Udaipur casuarinas</figcaption>
+        </figure>
+        <figure class="g7"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="150" fill="#cfe3f5" />
+            <rect y="125" width="200" height="25" fill="#c9b387" />
+            <rect x="40" y="108" width="120" height="17" fill="#e9d8b4" />
+            <rect x="55" y="92" width="90" height="16" fill="#ddc99d" />
+            <path d="M62 92v-34q0-14 10-14t10 14v34zM118 92v-34q0-14 10-14t10 14v34z" fill="#d9b88a" />
+            <path d="M72 92V30q0-20 28-20t28 20v62z" fill="#e0a66c" />
+            <path d="M80 40h40M78 55h44M76 70h48" stroke="#b9743a" stroke-width="2" />
+            <circle cx="100" cy="10" r="4" fill="#c8452d" />
+            <rect x="99" y="-2" width="2" height="8" fill="#5b2a14" />
+            <path d="M101 4l14 3-14 3z" fill="#c8452d" />
+            <rect x="92" y="100" width="16" height="25" rx="8" fill="#6b3a1e" />
+          </svg>
+          <figcaption>Digha Jagannath Temple</figcaption>
+        </figure>
+        <figure class="g6"><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="200" height="150" fill="#f2d49b" />
+            <rect y="125" width="200" height="25" fill="#9c4f2d" />
+            <rect x="62" y="75" width="76" height="52" fill="#d9a37a" />
+            <path d="M70 75q30-60 60 0z" fill="#c9825a" />
+            <path d="M85 40q15-30 30 0z" fill="#b86f48" />
+            <rect x="99" y="14" width="2" height="16" fill="#5b2a14" />
+            <path d="M92 20h16M100 14l-5 6M100 14l5 6" stroke="#5b2a14" stroke-width="1.5" />
+            <rect x="90" y="95" width="20" height="32" rx="10" fill="#5b2a14" />
+          </svg>
+          <figcaption>Chandaneswar</figcaption>
+        </figure>
+      </div>
+      <div class="note">These are illustrations for each place, not real photographs. Send me your own photos and I will
+        put them here.</div>
+    </section>
+    <section id="when"><a class="back" href="#home">Back to home</a>
+      <h2>Best time</h2>
+      <p>October to March has pleasant weather.</p>
+      <div class="note warn">Monsoon can bring rough seas and cyclone warnings. Avoid swimming in rough water, and
+        follow lifeguard flags.</div>
+    </section>
+    <section id="travel"><a class="back" href="#home">Back to home</a>
+      <h2>Getting around</h2>
+      <p>Auto, toto and local buses connect Kanthi to Digha and the other beaches.</p>
+      <div class="note">Digha is also reachable by train and bus from Kolkata. Check current train timings before you
+        go.</div>
+    </section>
+    <section id="enquiry"><a class="back" href="#home">Back to home</a>
+      <h2>Trip enquiry guide</h2>
+      <p>Tell your host or driver these details when you enquire. It gets you a clear quote faster.</p>
+      <div class="item">
+        <h3>Dates and days</h3>
+        <p>Arrival date, number of nights, and whether it is a day trip.</p>
+      </div>
+      <div class="item">
+        <h3>Group</h3>
+        <p>Number of adults and children.</p>
+      </div>
+      <div class="item">
+        <h3>Places</h3>
+        <p>Which beaches and sights you want to see.</p>
+      </div>
+      <div class="item">
+        <h3>Pickup and transport</h3>
+        <p>Where you start (Kanthi, Digha, Kolkata) and whether you need a car, auto or toto.</p>
+      </div>
+      <div class="item">
+        <h3>Budget and stay</h3>
+        <p>Your budget and the type of stay you prefer.</p>
+      </div>
+      <div class="note">Ask what the price includes, and confirm the total before you book.</div>
+      <h2 style="margin-top:28px">Write your enquiry</h2>
+      <div class="frm">
+        <label>Your name<input id="f-name" autocomplete="name"></label>
+        <label>Phone number<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel"
+            placeholder="+91 98765 43210"></label>
+        <label>Email<input id="f-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Arrival date<input id="f-date" type="date"></label>
+        <label>Nights<input id="f-nights" type="number" min="0" value="1"></label>
+        <label>People<input id="f-ppl" type="number" min="1" value="2"></label>
+        <label>Places to visit<input id="f-places" placeholder="Digha, Mandarmani, Tajpur"></label>
+        <label>Pickup from<input id="f-from" placeholder="Kolkata"></label>
+        <label>Budget<input id="f-budget" placeholder="Rs. 8000"></label>
+        <button type="button" id="f-make">Write message</button>
+      </div>
+      <textarea id="f-out" rows="7" readonly aria-label="Your enquiry message" hidden></textarea>
+      <button type="button" id="f-copy" hidden>Copy message</button>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Kanthi tourist guide</div>
+  </footer>
+  <script>
+    (function () {
+      var $ = function (i) { return document.getElementById(i) };
+      var ids = ['home', 'beaches', 'sights', 'food', 'gallery', 'when', 'travel', 'enquiry'];
+      function route() {
+        var h = (location.hash || '#home').slice(1); if (ids.indexOf(h) < 0) h = 'home';
+        ids.forEach(function (i) { document.getElementById(i).classList.toggle('on', i === h) });
+        document.body.classList.toggle('is-home', h === 'home');
+        var links = document.querySelectorAll('nav a');
+        for (var k = 0; k < links.length; k++)links[k].classList.toggle('cur', links[k].getAttribute('href') === '#' + h);
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener('hashchange', route); route();
+
+      $('f-make').onclick = function () {
+        var n = $('f-name').value.trim(), ph = $('f-phone').value.trim(), em = $('f-email').value.trim(), d = $('f-date').value, ng = $('f-nights').value, p = $('f-ppl').value, pl = $('f-places').value.trim(), fr = $('f-from').value.trim(), b = $('f-budget').value.trim();
+        var t = 'Hello, I would like to enquire about a trip to Kanthi (Contai), Purba Medinipur.\n\n';
+        if (n) t += 'Name: ' + n + '\n';
+        if (ph) t += 'Phone: ' + ph + '\n';
+        if (em) t += 'Email: ' + em + '\n';
+        if (d) t += 'Arrival date: ' + d + '\n';
+        t += 'Nights: ' + ng + '\nPeople: ' + p + '\n';
+        if (pl) t += 'Places to visit: ' + pl + '\n';
+        if (fr) t += 'Pickup from: ' + fr + '\n';
+        if (b) t += 'Budget: ' + b + '\n';
+        t += '\nPlease share availability, the total price and what it includes. Thank you.';
+        $('f-out').value = t; $('f-out').hidden = false; $('f-copy').hidden = false;
+      };
+      $('f-copy').onclick = function () {
+        var o = $('f-out'); o.select();
+        try { navigator.clipboard.writeText(o.value); } catch (e) { try { document.execCommand('copy'); } catch (e2) { } }
+        $('f-copy').textContent = 'Copied'; setTimeout(function () { $('f-copy').textContent = 'Copy message'; }, 1500);
+      };
+    })();
+  </script>
+</body>
+
+</html>
